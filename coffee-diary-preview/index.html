@@ -551,7 +551,7 @@ const ASSETS={
   logo:'https://professor-bumblebee.ru/apple-touch-icon.png',
   pavel:'https://professor-bumblebee.ru/pavel-pouring-coffee.jpg',
   notebook:'https://professor-bumblebee.ru/project-notebook-amber.jpg',
-  cupping:'https://professor-bumblebee.ru/coffee-cupping.jpg'
+  cupping:'https://professor-bumblebee.ru/coffee-cupping.jpg',
   latte:'https://professor-bumblebee.ru/latte-practice.jpg',
   filter:'https://professor-bumblebee.ru/filter-brewing.jpg',
   espresso:'https://professor-bumblebee.ru/espresso-practice.jpg',
@@ -696,22 +696,6 @@ function recipes(){
 }
 function exportData(){const payload={app:'professor-bumblebee-coffee-diary',version:4,exportedAt:new Date().toISOString(),entries};const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='professor-bumblebee-coffee-diary-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);toast('Резервная копия подготовлена');}
 async function importData(ev){const file=ev.target.files?.[0];if(!file)return;try{const data=JSON.parse(await file.text());if(data.app!=='professor-bumblebee-coffee-diary'||!Array.isArray(data.entries))throw new Error('Файл не похож на резервную копию дневника');if(!confirm(`Восстановить ${data.entries.length} записей? Совпадающие по ID записи будут обновлены.`))return;const map=new Map(entries.map(e=>[e.id,e]));data.entries.forEach(e=>{if(e&&e.id&&e.date)map.set(e.id,e)});entries=[...map.values()].sort((a,b)=>(`${a.date} ${a.time||''}`).localeCompare(`${b.date} ${b.time||''}`));persist();toast('Записи восстановлены');go('year');}catch(err){toast(err.message||'Не удалось прочитать файл');}finally{ev.target.value='';}}
-function methodIllustration(id){
- const art={
- v60:'<path d="M10 8h28l-8 25H18z"/><path d="M14 15h20M16 21h16M18 27h12M20 33h8M21 39h6M18 43h12"/>',
- origami:'<path d="M9 9h30L31 34H17z"/><path d="m13 12 7 19 4-14 4 14 7-19M19 34h10M17 40h14"/>',
- aeropress:'<path d="M16 8h16v5H16zM18 13h12v22H18zM15 35h18M20 4h8M22 39h8M30 17h5"/>',
- clever:'<path d="M11 9h26L31 32H17z"/><path d="M17 32h14v5H17zM20 37v5h8v-5M15 14h18"/>',
- french:'<path d="M17 11h16v29H17zM14 11h22M24 4v7M20 18h10M20 36h10M33 17h5v10h-5"/>',
- turka:'<path d="M17 10h17l-3 29H20zM17 13 9 19l-4-1M33 14l7 5 4-1M21 39h10M21 7h9"/>',
- espresso:'<path d="M10 10h28v20H10zM14 6h20M15 30v8h18v-8M20 38v4h8v-4M38 16h4v9h-4M17 16h14"/>',
- dripmaker:'<path d="M11 7h26v13H11zM16 20h16v5H16zM18 25h12v14H18zM14 39h20M24 3v4M18 13h12"/>',
- dripbag:'<path d="M15 8h18l-2 15H17zM15 12h-5v9h8M33 12h5v9h-8M20 23v5h8v-5M17 28h14l-2 13H19zM22 34h4"/>',
- other:'<circle cx="24" cy="24" r="16"/><path d="M24 15v18M15 24h18"/>'
- };
- return '<svg viewBox="0 0 48 48" role="img" aria-hidden="true">'+(art[id]||art.other)+'</svg>';
-}
-function methods(){return backButton()+'<section class="card pad"><div class="flow-head"><div><div class="eyebrow">Приготовил сам · шаг 2</div><h2>Способ приготовления</h2><p>Выбери оборудование. Для Аэропресса прямой и обратный метод задаются уже в рецепте.</p></div><span class="flow-step">02 / 03</span></div><div class="methods-grid">'+METHODS.map(m=>'<button class="method-card '+(m.id==='other'?'method-other ':'')+(S.method===m.id?'selected':'')+'" onclick="selectMethod(\''+m.id+'\')"><span class="method-check">'+(S.method===m.id?'✓':'')+'</span><span class="method-illustration">'+methodIllustration(m.id)+'</span><span class="method-copy"><strong>'+esc(m.name)+'</strong><span>'+esc(m.desc)+'</span></span></button>').join('')+'</div><div class="actions"><button class="btn" onclick="openRecipeForm()">Заполнить рецепт '+icon('arrow')+'</button><button class="ghost" onclick="back()">Назад</button></div></section>';}
 function donutChart(data){
  const rows=(data||[]).filter(x=>x[1]>0).slice(0,6),total=rows.reduce((n,x)=>n+x[1],0);
  if(!total)return '<div class="recipe-empty"><img src="'+ASSETS.logo+'" alt="Professor Bumblebee"><div><h3>Пока нет данных</h3><p class="muted">Добавляй чашки, чтобы увидеть распределение способов.</p></div></div>';
