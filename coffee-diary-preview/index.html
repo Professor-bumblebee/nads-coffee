@@ -874,7 +874,7 @@ function stats(){
  '<section class="card chart-card" style="margin-bottom:15px"><div class="chart-head"><h3>Динамика чашек</h3><span class="chart-note">'+statsPeriodLabel()+'</span></div>'+periodBarChart(list,period)+'</section>'+
  '<div class="stats-lower-grid"><section class="card chart-card"><h3>Любимые кофейни</h3>'+topList(cafes)+'</section><section class="card chart-card"><h3>Любимые обжарщики</h3>'+topList(roasters)+'</section><section class="card chart-card"><h3>Разновидности кофе</h3>'+topList(varieties)+'</section></div>';
 }
-function yearPage(){S.statsPeriod='year';return stats();}
+function yearPage(){return stats();}
 
 
 render();
