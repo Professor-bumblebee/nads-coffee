@@ -607,7 +607,7 @@ h1,h2,h3,.brand-text strong,.subtitle,.method-copy strong,.stat-box strong,.char
 .brand-mark{width:64px;height:64px;flex:0 0 64px;object-fit:cover;object-position:center;border-radius:50%;border:1px solid rgba(222,190,126,.66);box-shadow:0 0 0 3px rgba(222,190,126,.08),0 6px 16px rgba(0,0,0,.28);filter:none}
 .brand-text small{font-family:Jost,sans-serif;color:#DED0AC;font-size:9px;letter-spacing:.17em;font-weight:500;margin-bottom:5px}
 .brand-text strong{font-family:'Playfair Display',Georgia,serif;font-size:31px;font-weight:600;letter-spacing:-.02em;color:var(--cream)}
-.cafe-spend .spend-value{font:600 28px 'Playfair Display',Georgia,serif;color:var(--cream);white-space:nowrap}.restore-control{cursor:pointer}
+.cafe-spend .spend-value{font:600 28px 'Playfair Display',Georgia,serif;color:var(--cream);white-space:nowrap}
 .methods-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:20px}
 .method-card{display:flex;align-items:center;gap:13px;min-width:0;min-height:110px;padding:12px 16px;border-radius:18px;text-align:left}
 .method-card.method-other{padding-left:23px}
@@ -701,6 +701,14 @@ h1,h2,h3,.brand-text strong,.subtitle,.method-copy strong,.stat-box strong,.char
  .brand-mark{width:34px;height:34px;flex-basis:34px}
  .site-return{padding-inline:5px}
 }
+.backup-controls{margin-top:18px;padding-top:16px;border-top:1px solid rgba(222,190,126,.2)}
+.backup-controls .actions{margin:0;gap:10px}
+.backup-controls .ghost{min-height:46px;padding-inline:16px}
+.backup-controls svg{width:18px;height:18px;flex:none;color:var(--gold)}
+.backup-controls small{display:block;margin-top:9px;font-size:13px;line-height:1.45;color:var(--muted)}
+@media(max-width:520px),(min-width:821px) and (max-width:1060px){
+ .backup-controls .ghost{width:100%}
+}
 </style>
 </head>
 <body>
@@ -765,7 +773,7 @@ let S={view:'home',year:2027,month:0,selectedDate:initialDate,origin:'home',meth
 function persist(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(entries));return true;}catch(e){toast('Не удалось сохранить данные в браузере. Проверь свободное место.');return false;}}
 function toast(message){document.querySelector('.toast')?.remove();const el=document.createElement('div');el.className='toast';el.textContent=message;document.body.append(el);setTimeout(()=>el.remove(),2600);}
 function cupSvg(){return `<svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M10 8c-2-2 2-3 0-5M18 8c-2-2 2-3 0-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M6 12h17l-1.5 12H9L6 12Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M23 15h2.2a3.3 3.3 0 0 1 0 6.6h-3M8 27h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>`;}
-function icon(name){const paths={calendar:'<rect x="4" y="6" width="16" height="15" rx="2"/><path d="M8 3v6M16 3v6M4 11h16"/>',recipe:'<path d="M4 5h16v15H4zM8 9h8M8 13h8M8 17h5"/>',stats:'<path d="M4 20V11h4v9M10 20V5h4v15M16 20v-8h4v8"/>',year:'<path d="m12 3 2.4 5 5.5.8-4 3.9.9 5.5-4.8-2.6-4.8 2.6.9-5.5-4-3.9 5.5-.8L12 3Z"/><path d="M5 21h14"/>',back:'<path d="m15 5-7 7 7 7M8 12h13"/>',arrow:'<path d="M4 12h15M13 6l6 6-6 6"/>'};return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths[name]||paths.stats}</svg>`;}
+function icon(name){const paths={download:'<path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/>',upload:'<path d="M12 15V3m-5 5 5-5 5 5M4 15v5h16v-5"/>',calendar:'<rect x="4" y="6" width="16" height="15" rx="2"/><path d="M8 3v6M16 3v6M4 11h16"/>',recipe:'<path d="M4 5h16v15H4zM8 9h8M8 13h8M8 17h5"/>',stats:'<path d="M4 20V11h4v9M10 20V5h4v15M16 20v-8h4v8"/>',year:'<path d="m12 3 2.4 5 5.5.8-4 3.9.9 5.5-4.8-2.6-4.8 2.6.9-5.5-4-3.9 5.5-.8L12 3Z"/><path d="M5 21h14"/>',back:'<path d="m15 5-7 7 7 7M8 12h13"/>',arrow:'<path d="M4 12h15M13 6l6 6-6 6"/>'};return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths[name]||paths.stats}</svg>`;}
 function nav(){const items=[['home','Главная'],['diary','Дневник'],['recipes','Рецепты'],['stats','Статистика'],['year','Итоги года']];return items.map(([v,label])=>'<button class="'+(S.view===v?'active':'')+'" onclick="go(\''+v+'\')">'+label+'</button>').join('');}
 if(location.hostname==='bumblebee-diary-2027-preview.onrender.com'){
   document.querySelector('.site-return').href='https://professor-bumblebee.ru/test/#services';
@@ -803,11 +811,11 @@ function home(){
  const list=yearEntries().slice().sort((a,b)=>(b.date+' '+(b.time||'')).localeCompare(a.date+' '+(a.time||'')));
  const volume=sumVolume(list),days=new Set(list.map(e=>e.date)).size,beans=uniqueBeans(list);
  if(list.length){
-  return '<section class="card dashboard-head"><div><div class="eyebrow">Professor Bumblebee · личный архив</div><h1>Мой кофейный год</h1><div class="subtitle">Мой дневник, вкусы и достижения</div><p>Записывай каждую чашку, сохраняй рецепты, отмечай кофейни и обжарщиков. Здесь постепенно складывается история твоего кофейного года.</p><button class="btn" onclick="startAdd()">'+cupSvg()+' Добавить чашку '+icon('arrow')+'</button></div><div class="dashboard-photo"><img src="'+ASSETS.latte+'" alt="Павел готовит молочный кофейный напиток"><span>Твой год в каждой чашке</span></div></section>'+
+  return '<section class="card dashboard-head"><div><div class="eyebrow">Professor Bumblebee · личный архив</div><h1>Мой кофейный год</h1><div class="subtitle">Мой дневник, вкусы и достижения</div><p>Записывай каждую чашку, сохраняй рецепты, отмечай кофейни и обжарщиков. Здесь постепенно складывается история твоего кофейного года.</p><button class="btn" onclick="startAdd()">'+cupSvg()+' Добавить чашку '+icon('arrow')+'</button>'+backupControls()+'</div><div class="dashboard-photo"><img src="'+ASSETS.latte+'" alt="Павел готовит молочный кофейный напиток"><span>Твой год в каждой чашке</span></div></section>'+
   '<div class="stats-grid dashboard-stats"><div class="stat-box"><strong>'+list.length+'</strong><span>Чашек записано</span></div><div class="stat-box"><strong>'+(volume/1000).toLocaleString('ru-RU',{maximumFractionDigits:1})+' л</strong><span>Общий объём</span></div><div class="stat-box"><strong>'+days+'</strong><span>Дней с кофе</span></div><div class="stat-box"><strong>'+beans+'</strong><span>Разных разновидностей</span></div></div>'+
-  '<div class="home-lower dashboard-lower"><section class="card pad"><div class="section-head"><h3>Последние записи</h3><button class="small-btn" onclick="go(\'diary\')">Смотреть все →</button></div><div class="list">'+list.slice(0,3).map(entryCard).join('')+'</div></section><aside class="card pad"><div class="section-head"><h3>Быстрые действия</h3></div><div class="dashboard-actions"><button onclick="go(\'calendar\')">'+icon('calendar')+'<span>Календарь</span></button><button onclick="go(\'recipes\')">'+icon('recipe')+'<span>Рецепты</span></button><button onclick="go(\'stats\')">'+icon('stats')+'<span>Статистика</span></button><button onclick="go(\'year\')">'+icon('year')+'<span>Итоги года</span></button></div><div class="privacy-note"><strong>Личный архив</strong><br>Записи остаются только в этом браузере. Их содержимое не отправляется автору дневника. Сохрани резервную копию, чтобы перенести дневник.</div><div class="actions" style="margin-top:12px"><button class="ghost" onclick="exportData()">Скачать резервную копию</button>'+restoreControl()+'</div></aside></div>';
+  '<div class="home-lower dashboard-lower"><section class="card pad"><div class="section-head"><h3>Последние записи</h3><button class="small-btn" onclick="go(\'diary\')">Смотреть все →</button></div><div class="list">'+list.slice(0,3).map(entryCard).join('')+'</div></section><aside class="card pad"><div class="section-head"><h3>Быстрые действия</h3></div><div class="dashboard-actions"><button onclick="go(\'calendar\')">'+icon('calendar')+'<span>Календарь</span></button><button onclick="go(\'recipes\')">'+icon('recipe')+'<span>Рецепты</span></button><button onclick="go(\'stats\')">'+icon('stats')+'<span>Статистика</span></button><button onclick="go(\'year\')">'+icon('year')+'<span>Итоги года</span></button></div><div class="privacy-note"><strong>Личный архив</strong><br>Записи остаются только в этом браузере. Их содержимое не отправляется автору дневника.</div></aside></div>';
  }
- return '<div class="home-grid"><section class="card hero-copy"><div><div class="eyebrow">Личный кофейный дневник</div><h1>Кофейный<br>дневник</h1><div class="subtitle">Мой кофейный 2027</div><p class="lead">Записывай каждую чашку, сохраняй рецепты, отмечай кофейни и обжарщиков, добавляй заметки о вкусе. Собери собственную историю кофе — день за днём.</p><div class="actions"><button class="btn" onclick="startAdd()">'+cupSvg()+' Начать '+icon('arrow')+'</button><button class="ghost" onclick="go(\'calendar\')">'+icon('calendar')+' Перейти в календарь</button>'+restoreControl()+'</div><div class="privacy-note"><strong>Без регистрации</strong><br>Записи сохраняются только в этом браузере на твоём устройстве. Мы не получаем содержимое дневника. Для переноса есть резервная копия.</div></div><div class="hero-bottom"><div class="quick-grid"><button class="quick-card" onclick="go(\'calendar\')">'+icon('calendar')+'<span>Календарь</span></button><button class="quick-card" onclick="go(\'recipes\')">'+icon('recipe')+'<span>Рецепты</span></button><button class="quick-card" onclick="go(\'stats\')">'+icon('stats')+'<span>Статистика</span></button><button class="quick-card" onclick="go(\'year\')">'+icon('year')+'<span>Итоги года</span></button></div></div></section><aside class="card hero-art"><div class="hero-art-head"><div class="eyebrow">Professor Bumblebee</div><strong>Твой кофейный год начинается здесь</strong></div><div class="hero-art-bottom"><strong>Каждая чашка — отдельная история</strong><span>Сохраняй рецепты, вкусы и открытия в личном архиве.</span></div></aside></div>';
+ return '<div class="home-grid"><section class="card hero-copy"><div><div class="eyebrow">Личный кофейный дневник</div><h1>Кофейный<br>дневник</h1><div class="subtitle">Мой кофейный 2027</div><p class="lead">Записывай каждую чашку, сохраняй рецепты, отмечай кофейни и обжарщиков, добавляй заметки о вкусе. Собери собственную историю кофе — день за днём.</p><div class="actions"><button class="btn" onclick="startAdd()">'+cupSvg()+' Начать '+icon('arrow')+'</button><button class="ghost" onclick="go(\'calendar\')">'+icon('calendar')+' Перейти в календарь</button></div>'+backupControls()+'<div class="privacy-note"><strong>Без регистрации</strong><br>Записи сохраняются только в этом браузере на твоём устройстве. Мы не получаем содержимое дневника.</div></div><div class="hero-bottom"><div class="quick-grid"><button class="quick-card" onclick="go(\'calendar\')">'+icon('calendar')+'<span>Календарь</span></button><button class="quick-card" onclick="go(\'recipes\')">'+icon('recipe')+'<span>Рецепты</span></button><button class="quick-card" onclick="go(\'stats\')">'+icon('stats')+'<span>Статистика</span></button><button class="quick-card" onclick="go(\'year\')">'+icon('year')+'<span>Итоги года</span></button></div></div></section><aside class="card hero-art"><div class="hero-art-head"><div class="eyebrow">Professor Bumblebee</div><strong>Твой кофейный год начинается здесь</strong></div><div class="hero-art-bottom"><strong>Каждая чашка — отдельная история</strong><span>Сохраняй рецепты, вкусы и открытия в личном архиве.</span></div></aside></div>';
 }
 function startAdd(){S.editId=null;S.form={};S.flavors=[];S.origin='home';S.method='v60';S.backView=['calendar','diary','recipes'].includes(S.view)?S.view:'home';go('origin');}
 function monthCalendar(){const first=new Date(S.year,S.month,1);const offset=(first.getDay()+6)%7;const days=new Date(S.year,S.month+1,0).getDate();let cells=WEEKDAYS.map(d=>`<div class="weekday">${d}</div>`).join('');for(let i=0;i<offset;i++)cells+='<div class="day-cell empty"></div>';for(let d=1;d<=days;d++){const key=iso(S.year,S.month,d);const count=entries.filter(e=>e.date===key).length;cells+=`<button class="day-cell ${key===S.selectedDate?'selected':''}" onclick="pickDate('${key}')"><span class="day-num">${d}</span><span class="day-mark">${count?cupSvg():''}</span>${count>1?`<span class="day-count">${count} чашки</span>`:''}</button>`;}return cells;}
@@ -869,9 +877,38 @@ function recipes(){
  const list=entries.filter(e=>e.origin==='home').slice().sort((a,b)=>(b.date+' '+(b.time||'')).localeCompare(a.date+' '+(a.time||'')));
  return '<section class="card recipe-hero"><div><div class="eyebrow">Личная коллекция Professor Bumblebee</div><h2>Мои рецепты</h2><p>Сохраняй удачные способы приготовления, сравнивай параметры и возвращайся к любимым чашкам.</p><div class="actions" style="margin-top:15px"><button class="btn" onclick="startAdd()">＋ Новый рецепт</button></div></div><img src="'+ASSETS.notebook+'" alt="Авторский кофейный блокнот"></section><section class="card pad"><div class="section-head"><h3>Коллекция рецептов</h3><span class="muted">'+list.length+' записей</span></div><div class="list" style="margin-top:16px">'+(list.length?list.map(entryCard).join(''):'<div class="recipe-empty"><img src="'+ASSETS.notebook+'" alt="Кофейный блокнот Professor Bumblebee"><div><h3>Коллекция пока пуста</h3><p class="muted">Приготовь кофе, сохрани рецепт и дегустационную заметку. Первая чашка станет началом твоей коллекции.</p><button class="btn" onclick="startAdd()">Добавить первый рецепт</button></div></div>')+'</div></section>';
 }
-function exportData(){const payload={app:'professor-bumblebee-coffee-diary',version:4,exportedAt:new Date().toISOString(),entries};const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='professor-bumblebee-coffee-diary-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);toast('Резервная копия подготовлена');}
-async function importData(ev){const file=ev.target.files?.[0];if(!file)return;try{const data=JSON.parse(await file.text());if(data.app!=='professor-bumblebee-coffee-diary'||!Array.isArray(data.entries))throw new Error('Файл не похож на резервную копию дневника');if(!confirm(`Импортировать ${data.entries.length} записей? Новые записи добавятся, совпадающие по ID будут обновлены.`))return;const map=new Map(entries.map(e=>[e.id,e]));data.entries.forEach(e=>{if(e&&e.id&&e.date)map.set(e.id,e)});entries=[...map.values()].sort((a,b)=>(`${a.date} ${a.time||''}`).localeCompare(`${b.date} ${b.time||''}`));persist();toast('Дневник восстановлен');go('year');}catch(err){toast(err.message||'Не удалось прочитать файл');}finally{ev.target.value='';}}
-function restoreControl(){return '<label class="ghost restore-control">Восстановить дневник<input type="file" accept="application/json,.json" style="display:none" onchange="importData(event)"></label>';}
+function exportData(){
+ const exportedAt=new Date().toISOString();
+ const payload={app:'professor-bumblebee-coffee-diary',version:4,exportedAt,entries};
+ const link=document.createElement('a');
+ let url;
+ try{
+  const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
+  url=URL.createObjectURL(blob);
+  link.href=url;
+  link.download='professor-bumblebee-coffee-diary-'+exportedAt.replace(/:/g,'-')+'.json';
+  document.body.appendChild(link);
+  link.click();
+  toast('Резервная копия подготовлена');
+ }catch(err){
+  toast('Не удалось скачать копию. Открой дневник в браузере и попробуй ещё раз.');
+ }finally{
+  link.remove();
+  if(url)setTimeout(()=>URL.revokeObjectURL(url),60000);
+ }
+}
+async function importData(ev){const file=ev.target.files?.[0];if(!file)return;try{const data=JSON.parse(await file.text());if(data.app!=='professor-bumblebee-coffee-diary'||!Array.isArray(data.entries))throw new Error('Файл не похож на резервную копию дневника');if(!confirm(`Импортировать ${data.entries.length} записей? Новые записи добавятся, совпадающие по ID будут обновлены.`))return;const previous=entries;const map=new Map(entries.map(e=>[e.id,e]));data.entries.forEach(e=>{if(e&&e.id&&e.date)map.set(e.id,e)});entries=[...map.values()].sort((a,b)=>(`${a.date} ${a.time||''}`).localeCompare(`${b.date} ${b.time||''}`));if(!persist()){entries=previous;return;}toast('Дневник восстановлен');go('year');}catch(err){toast(err.message||'Не удалось прочитать файл');}finally{ev.target.value='';}}
+function backupControls(){
+ const note=entries.length ? 'Записей в копии за все годы — '+entries.length+'.' : 'В этом браузере пока нет записей. Копия будет пустой.';
+ return `<div class="backup-controls" role="group" aria-label="Резервная копия">
+  <div class="actions">
+   <button type="button" class="ghost" onclick="exportData()" aria-describedby="backup-note">${icon('download')} Скачать резервную копию</button>
+   <button type="button" class="ghost" onclick="this.nextElementSibling.click()">${icon('upload')} Восстановить дневник</button>
+   <input type="file" accept="application/json,.json" hidden onchange="importData(event)">
+  </div>
+  <small id="backup-note">${note}</small>
+ </div>`;
+}
 function donutChart(data){
  const rows=(data||[]).filter(x=>x[1]>0).slice(0,6),total=rows.reduce((n,x)=>n+x[1],0);
  if(!total)return '<div class="recipe-empty"><img src="'+ASSETS.logo+'" alt="Professor Bumblebee"><div><h3>Пока нет данных</h3><p class="muted">Добавляй чашки, чтобы увидеть распределение способов.</p></div></div>';
